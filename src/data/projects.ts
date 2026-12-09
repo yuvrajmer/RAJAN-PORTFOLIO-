@@ -8,7 +8,7 @@ export type Still = { key: ImageKey; alt: string };
 
 export type MediaGroup =
   /** layout: "slider" (default sideways strip) · "feature" (big player + playlist) · "grid" (all visible, no sliding) · "cards" (video cards with title + description underneath) · "column" (videos stacked one under another) · "cardgrid" (video cards, 2 per row, no sliding) */
-  | { kind: "videos"; label?: string; items: Video[]; /** "cardgrid" only: videos per row on desktop (default 2) */ cols?: 2 | 3; layout?: "slider" | "feature" | "grid" | "cards" | "carousel" | "column" | "cardgrid" }
+  | { kind: "videos"; label?: string; items: Video[]; /** "cardgrid" only: videos per row on desktop (default 2) */ cols?: 2 | 3; /** slider layout only: show each video's title + description underneath its card (card size unchanged) */ captions?: boolean; layout?: "slider" | "feature" | "grid" | "cards" | "carousel" | "column" | "cardgrid" }
   /** layout: "strip" (default sideways slider) · "gallery" (every image visible in rows and columns, no sliding) */
   | { kind: "stills"; label: string; items: Still[]; layout?: "strip" | "gallery" }
   | { kind: "logo-morph" };
@@ -106,8 +106,10 @@ export const projects: Project[] = [
             media: [
               {
                 kind: "videos",
+                captions: true, // card keeps its normal size; title + description show underneath
+                // PLACEHOLDER descriptions (based only on the title/section) — replace with your own wording
                 label: "Hero Video / Teaser",
-                items: [v("https://youtu.be/VWXOezUiXt4", "Hero Video", "f1h2o/2024-hero")],
+                items: [vd("https://youtu.be/VWXOezUiXt4", "Hero Video", "f1h2o/2024-hero", "Hero video with a cinematic Earth scene and an asteroid impact sequence.")],
               },
             ],
             tools: ["Blender", AE, PS],
@@ -120,8 +122,10 @@ export const projects: Project[] = [
             media: [
               {
                 kind: "videos",
+                captions: true, // card keeps its normal size; title + description show underneath
+                // PLACEHOLDER descriptions (based only on the title/section) — replace with your own wording
                 label: "LED Screen Promo",
-                items: [v("https://youtu.be/Lmr2xqQCPoc", "Promo Video", "f1h2o/2024-led-promo")],
+                items: [vd("https://youtu.be/Lmr2xqQCPoc", "Promo Video", "f1h2o/2024-led-promo", "Horizontal LED screen promo with sports-style typography and event info.")],
               },
             ],
           },
@@ -137,10 +141,12 @@ export const projects: Project[] = [
             media: [
               {
                 kind: "videos",
+                captions: true, // card keeps its normal size; title + description show underneath
+                // PLACEHOLDER descriptions (based only on the title/section) — replace with your own wording
                 label: "Social Media Assets",
                 items: [
-                  v("https://youtube.com/shorts/LKGUmymIBB8", "Social Media Post 01", "f1h2o/2024-social-1"),
-                  v("https://youtube.com/shorts/pyBturEndr8", "Social Media Post 02", "f1h2o/2024-social-2"),
+                  vd("https://youtube.com/shorts/LKGUmymIBB8", "Social Media Post 01", "f1h2o/2024-social-1", "Social media post 01 for the 2024 Sharjah Grand Prix."),
+                  vd("https://youtube.com/shorts/pyBturEndr8", "Social Media Post 02", "f1h2o/2024-social-2", "Social media post 02 for the 2024 Sharjah Grand Prix."),
                 ],
               },
             ],
@@ -173,8 +179,10 @@ export const projects: Project[] = [
             media: [
               {
                 kind: "videos",
+                captions: true, // card keeps its normal size; title + description show underneath
+                // PLACEHOLDER descriptions (based only on the title/section) — replace with your own wording
                 label: "Promo Video",
-                items: [v("https://youtu.be/sU5LBn9SUI4", "2025 Promo Video", "f1h2o/2025-promo")],
+                items: [vd("https://youtu.be/sU5LBn9SUI4", "2025 Promo Video", "f1h2o/2025-promo", "Promotional video with motion graphics and event branding for the 2025 championship.")],
               },
             ],
           },
@@ -190,12 +198,14 @@ export const projects: Project[] = [
             media: [
               {
                 kind: "videos",
+                captions: true, // card keeps its normal size; title + description show underneath
+                // PLACEHOLDER descriptions (based only on the title/section) — replace with your own wording
                 label: "Social Media Assets",
                 items: [
-                  v("https://youtube.com/shorts/tEVxWrvgoyo", "Social Media Post 01", "f1h2o/2025-social-1"),
-                  v("https://youtube.com/shorts/IBMyvozdpgs", "Social Media Post 02", "f1h2o/2025-social-2"),
-                  v("https://youtube.com/shorts/o2EJtmWol7Q", "Social Media Post 03", "f1h2o/2025-social-3"),
-                  v("https://youtube.com/shorts/OxhLamYQNYs", "Social Media Post 04", "f1h2o/2025-social-4"),
+                  vd("https://youtube.com/shorts/tEVxWrvgoyo", "Social Media Post 01", "f1h2o/2025-social-1", "Social media post 01 for the 2025 Sharjah Grand Prix."),
+                  vd("https://youtube.com/shorts/IBMyvozdpgs", "Social Media Post 02", "f1h2o/2025-social-2", "Social media post 02 for the 2025 Sharjah Grand Prix."),
+                  vd("https://youtube.com/shorts/o2EJtmWol7Q", "Social Media Post 03", "f1h2o/2025-social-3", "Social media post 03 for the 2025 Sharjah Grand Prix."),
+                  vd("https://youtube.com/shorts/OxhLamYQNYs", "Social Media Post 04", "f1h2o/2025-social-4", "Social media post 04 for the 2025 Sharjah Grand Prix."),
                 ],
               },
             ],
@@ -337,8 +347,10 @@ export const projects: Project[] = [
             media: [
               {
                 kind: "videos",
+                captions: true, // card keeps its normal size; title + description show underneath
+                // PLACEHOLDER descriptions (based only on the title/section) — replace with your own wording
                 label: "CGI Video",
-                items: [v("https://youtube.com/shorts/D_ZmKt5Ek3E", "CGI Video", "summer/2024-cgi")],
+                items: [vd("https://youtube.com/shorts/D_ZmKt5Ek3E", "CGI Video", "summer/2024-cgi", "3D CGI promotional video, first version produced in 2 days.")],
               },
             ],
           },
@@ -400,8 +412,10 @@ export const projects: Project[] = [
             media: [
               {
                 kind: "videos",
+                captions: true, // card keeps its normal size; title + description show underneath
+                // PLACEHOLDER descriptions (based only on the title/section) — replace with your own wording
                 label: "Hero Video",
-                items: [v("https://youtu.be/VJtsdnsz3nQ", "2026 Hero Video", "summer/2026-hero")],
+                items: [vd("https://youtu.be/VJtsdnsz3nQ", "2026 Hero Video", "summer/2026-hero", "Hero video with phone tracking, motion graphics and animated promo clips.")],
               },
             ],
           },
@@ -413,8 +427,10 @@ export const projects: Project[] = [
             media: [
               {
                 kind: "videos",
+                captions: true, // card keeps its normal size; title + description show underneath
+                // PLACEHOLDER descriptions (based only on the title/section) — replace with your own wording
                 label: "Info Graphic",
-                items: [v("https://youtube.com/shorts/RMSNSUOR4Rk", "Info Graphic Video", "summer/2026-infographic")],
+                items: [vd("https://youtube.com/shorts/RMSNSUOR4Rk", "Info Graphic Video", "summer/2026-infographic", "Animated infographic video for promotional offers.")],
               },
             ],
           },
@@ -424,12 +440,14 @@ export const projects: Project[] = [
             media: [
               {
                 kind: "videos",
+                captions: true, // card keeps its normal size; title + description show underneath
+                // PLACEHOLDER descriptions (based only on the title/section) — replace with your own wording
                 label: "Social Media Assets",
                 items: [
-                  v("https://youtube.com/shorts/CX5F1kKra6g", "Social Media Post 01", "summer/2026-social-1"),
-                  v("https://youtube.com/shorts/oQuk_hkC4lI", "Social Media Post 02", "summer/2026-social-2"),
-                  v("https://youtube.com/shorts/aNlIaeu9Stc", "Social Media Post 03", "summer/2026-social-3"),
-                  v("https://youtube.com/shorts/rU63nuv9tWg", "Social Media Post 04", "summer/2026-social-4"),
+                  vd("https://youtube.com/shorts/CX5F1kKra6g", "Social Media Post 01", "summer/2026-social-1", "Social media post 01 for Summer Promotions 2026."),
+                  vd("https://youtube.com/shorts/oQuk_hkC4lI", "Social Media Post 02", "summer/2026-social-2", "Social media post 02 for Summer Promotions 2026."),
+                  vd("https://youtube.com/shorts/aNlIaeu9Stc", "Social Media Post 03", "summer/2026-social-3", "Social media post 03 for Summer Promotions 2026."),
+                  vd("https://youtube.com/shorts/rU63nuv9tWg", "Social Media Post 04", "summer/2026-social-4", "Social media post 04 for Summer Promotions 2026."),
                 ],
               },
             ],
@@ -476,8 +494,10 @@ export const projects: Project[] = [
             media: [
               {
                 kind: "videos",
+                captions: true, // card keeps its normal size; title + description show underneath
+                // PLACEHOLDER descriptions (based only on the title/section) — replace with your own wording
                 label: "KV Animation",
-                items: [v("https://youtube.com/shorts/h7CW_rLRD-I", "KV Animation", "wos/2024-kv")],
+                items: [vd("https://youtube.com/shorts/h7CW_rLRD-I", "KV Animation", "wos/2024-kv", "Key Visual animated for multiple resolutions and aspect ratios.")],
               },
             ],
           },
@@ -489,10 +509,12 @@ export const projects: Project[] = [
             media: [
               {
                 kind: "videos",
+                captions: true, // card keeps its normal size; title + description show underneath
+                // PLACEHOLDER descriptions (based only on the title/section) — replace with your own wording
                 label: "Promotional Videos",
                 items: [
-                  v("https://youtube.com/shorts/W-28ZEhU5gE", "Player Greetings", "wos/2024-player-greetings"),
-                  v("https://youtube.com/shorts/4CbEa-9hMwE", "WOS Teaser", "wos/2024-teaser"),
+                  vd("https://youtube.com/shorts/W-28ZEhU5gE", "Player Greetings", "wos/2024-player-greetings", "Player greetings promo with motion graphics and event branding."),
+                  vd("https://youtube.com/shorts/4CbEa-9hMwE", "WOS Teaser", "wos/2024-teaser", "Teaser video for Sharjah Week of Stars 2024."),
                 ],
               },
             ],
@@ -541,10 +563,12 @@ export const projects: Project[] = [
             media: [
               {
                 kind: "videos",
+                captions: true, // card keeps its normal size; title + description show underneath
+                // PLACEHOLDER descriptions (based only on the title/section) — replace with your own wording
                 label: "Social Media Assets",
                 items: [
-                  v("https://youtube.com/shorts/Br4cJuyv0ac", "Social Media Post 01", "wos/2025-social-1"),
-                  v("https://youtube.com/shorts/Yh6xrxyWAH0", "Social Media Post 02", "wos/2025-social-2"),
+                  vd("https://youtube.com/shorts/Br4cJuyv0ac", "Social Media Post 01", "wos/2025-social-1", "Social media post 01 for Week of Stars 2025."),
+                  vd("https://youtube.com/shorts/Yh6xrxyWAH0", "Social Media Post 02", "wos/2025-social-2", "Social media post 02 for Week of Stars 2025."),
                 ],
               },
             ],
@@ -557,10 +581,12 @@ export const projects: Project[] = [
             media: [
               {
                 kind: "videos",
+                captions: true, // card keeps its normal size; title + description show underneath
+                // PLACEHOLDER descriptions (based only on the title/section) — replace with your own wording
                 label: "Player Greetings",
                 items: [
-                  v("https://youtube.com/shorts/zPnJuerKxrc", "Player Greeting 01", "wos/2025-greeting-1"),
-                  v("https://youtube.com/shorts/b-gWr7mb7Pk", "Player Greeting 02", "wos/2025-greeting-2"),
+                  vd("https://youtube.com/shorts/zPnJuerKxrc", "Player Greeting 01", "wos/2025-greeting-1", "Player greeting reel 01 for the participating football legends."),
+                  vd("https://youtube.com/shorts/b-gWr7mb7Pk", "Player Greeting 02", "wos/2025-greeting-2", "Player greeting reel 02 for the participating football legends."),
                 ],
               },
             ],
@@ -706,39 +732,12 @@ export const projects: Project[] = [
               {
                 kind: "videos",
                 label: "CGI Showcase",
+                captions: true, // card keeps its normal size; title + description show underneath
                 items: [
-                  v("https://youtube.com/shorts/S39NRDgcGgA", "Nothing CMF Phone VFX", "nothing/cgi-cmf-phone"),
-                  v("https://youtube.com/shorts/PqLEZxjGJ4k", "Nothing Phone (2a) VFX", "nothing/cgi-2a"),
-                  v("https://youtube.com/shorts/27V9SbmIwf8", "Nothing Phone (3a) VFX", "nothing/cgi-3a"),
-                  v("https://youtube.com/shorts/6FvCZtfR-4U", "Nothing Phone (3) VFX", "nothing/cgi-phone3"),
-                ],
-              },
-            ],
-          },
-          {
-            title: "Behind the Scenes",
-            body: [
-              "A look at how the shots are built: the original footage first, then the 3D models placed into the scene before lighting and compositing.",
-            ],
-            media: [
-              {
-                kind: "stills",
-                label: "Original footage",
-                items: [
-                  { key: "nothing/bts-cmf-footage", alt: "CMF Phone VFX \u2013 original footage" },
-                  { key: "nothing/bts-phone3-footage", alt: "Phone (3) VFX \u2013 original footage" },
-                ],
-              },
-              {
-                kind: "stills",
-                label: "3D models in the scene",
-                items: [
-                  { key: "nothing/bts-cmf-model-1", alt: "CMF Phone VFX \u2013 3D models placed in the scene, view 1" },
-                  { key: "nothing/bts-cmf-model-2", alt: "CMF Phone VFX \u2013 3D models placed in the scene, view 2" },
-                  { key: "nothing/bts-cmf-model-3", alt: "CMF Phone VFX \u2013 3D models placed in the scene, view 3" },
-                  { key: "nothing/bts-3a-model-1", alt: "Phone (3a) VFX \u2013 3D models placed in the scene, view 1" },
-                  { key: "nothing/bts-3a-model-2", alt: "Phone (3a) VFX \u2013 3D models placed in the scene, view 2" },
-                  { key: "nothing/bts-3a-model-3", alt: "Phone (3a) VFX \u2013 3D models placed in the scene, view 3" },
+                  vd("https://youtube.com/shorts/S39NRDgcGgA", "Nothing CMF Phone VFX", "nothing/cgi-cmf-phone", "Phones and accessories floating above a city skyline."),
+                  vd("https://youtube.com/shorts/PqLEZxjGJ4k", "Nothing Phone (2a) VFX", "nothing/cgi-2a", "A CGI product moment set against a night-time city shot."),
+                  vd("https://youtube.com/shorts/27V9SbmIwf8", "Nothing Phone (3a) VFX", "nothing/cgi-3a", "3D phone and hand elements integrated into a city building shot."),
+                  vd("https://youtube.com/shorts/6FvCZtfR-4U", "Nothing Phone (3) VFX", "nothing/cgi-phone3", "CGI screen content appearing across a pair of city towers."),
                 ],
               },
             ],
@@ -787,12 +786,13 @@ export const projects: Project[] = [
                 kind: "videos",
                 label: "Social Media Reels",
                 layout: "grid",
+                captions: true, // card keeps its normal size; title + description show underneath
                 items: [
-                  v("https://youtube.com/shorts/HGTmDRtcJOE", "CMF Phone 2 Giveaway", "nothing/sm-cmf-giveaway"),
-                  v("https://youtube.com/shorts/jviwKtAQH_4", "Nothing Eid", "nothing/sm-eid"),
-                  v("https://youtube.com/shorts/skad_xxLN0Q", "Nothing 100 Drops", "nothing/sm-100-drops"),
-                  v("https://youtube.com/shorts/AXU7uQuPw30", "Nothing Giveaway \u2013 Week 01", "nothing/sm-giveaway-week-01"),
-                  v("https://youtube.com/shorts/gvLAOc41iAc", "Nothing Giveaway \u2013 Week 02", "nothing/sm-giveaway-week-02"),
+                  vd("https://youtube.com/shorts/HGTmDRtcJOE", "CMF Phone 2 Giveaway", "nothing/sm-cmf-giveaway", "A product-focused giveaway announcement."),
+                  vd("https://youtube.com/shorts/jviwKtAQH_4", "Nothing Eid", "nothing/sm-eid", "A festive Nothing Phone moment set against a starry night sky."),
+                  vd("https://youtube.com/shorts/skad_xxLN0Q", "Nothing 100 Drops", "nothing/sm-100-drops", "\u201cJust for 100 of you\u201d \u2013 a limited-drop concept with Phone (3) and Headphone (1)."),
+                  vd("https://youtube.com/shorts/AXU7uQuPw30", "Nothing Giveaway \u2013 Week 01", "nothing/sm-giveaway-week-01", "The first weekly giveaway post, with the phone staged in a clean 3D set."),
+                  vd("https://youtube.com/shorts/gvLAOc41iAc", "Nothing Giveaway \u2013 Week 02", "nothing/sm-giveaway-week-02", "A dot-matrix \u201cmovie titles\u201d theme for the second weekly giveaway."),
                 ],
               },
             ],
@@ -981,10 +981,12 @@ export const projects: Project[] = [
             media: [
               {
                 kind: "videos",
+                captions: true, // card keeps its normal size; title + description show underneath
+                // PLACEHOLDER descriptions (based only on the title/section) — replace with your own wording
                 label: "Hero Videos",
                 items: [
-                  v("https://youtu.be/DL0VHAHDmm0", "Hero Video 01", "shurooq/2024-hero-1"),
-                  v("https://youtu.be/hj23qkL1k3o", "Hero Video 02", "shurooq/2024-hero-2"),
+                  vd("https://youtu.be/DL0VHAHDmm0", "Hero Video 01", "shurooq/2024-hero-1", "Beach destination hero video with 2D tracking and compositing."),
+                  vd("https://youtu.be/hj23qkL1k3o", "Hero Video 02", "shurooq/2024-hero-2", "Beach destination hero video with 2D tracking and compositing."),
                 ],
               },
             ],
@@ -1026,8 +1028,10 @@ export const projects: Project[] = [
               },
               {
                 kind: "videos",
+                captions: true, // card keeps its normal size; title + description show underneath
+                // PLACEHOLDER descriptions (based only on the title/section) — replace with your own wording
                 label: "Hero Video",
-                items: [v("https://youtu.be/BN3qy7slFV4", "2025 Hero Video", "shurooq/2025-hero")],
+                items: [vd("https://youtu.be/BN3qy7slFV4", "2025 Hero Video", "shurooq/2025-hero", "Pixel-inspired hero video with 3D animated food and destination elements.")],
               },
             ],
           },
@@ -1039,10 +1043,12 @@ export const projects: Project[] = [
             media: [
               {
                 kind: "videos",
+                captions: true, // card keeps its normal size; title + description show underneath
+                // PLACEHOLDER descriptions (based only on the title/section) — replace with your own wording
                 label: "Explainer Videos",
                 items: [
-                  v("https://youtu.be/pEx1ZhnqhEk", "Explainer Al Heera", "shurooq/2025-explainer-heera"),
-                  v("https://youtu.be/VoDNjHaiytA", "Explainer Khorfakkan", "shurooq/2025-explainer-khorfakkan"),
+                  vd("https://youtu.be/pEx1ZhnqhEk", "Explainer Al Heera", "shurooq/2025-explainer-heera", "Animated explainer video for Al Heera Beach."),
+                  vd("https://youtu.be/VoDNjHaiytA", "Explainer Khorfakkan", "shurooq/2025-explainer-khorfakkan", "Animated explainer video for Khorfakkan."),
                 ],
               },
             ],
@@ -1053,12 +1059,14 @@ export const projects: Project[] = [
             media: [
               {
                 kind: "videos",
+                captions: true, // card keeps its normal size; title + description show underneath
+                // PLACEHOLDER descriptions (based only on the title/section) — replace with your own wording
                 label: "Social Media Assets",
                 items: [
-                  v("https://youtube.com/shorts/GOv0wpW-XVo", "Social Media Post 01", "shurooq/2025-social-1"),
-                  v("https://youtube.com/shorts/gkijqY32T7U", "Social Media Post 02", "shurooq/2025-social-2"),
-                  v("https://youtube.com/shorts/qse78UKW3F0", "Social Media Post 03", "shurooq/2025-social-3"),
-                  v("https://youtube.com/shorts/4AadeJfjcAY", "Social Media Post 04", "shurooq/2025-social-4"),
+                  vd("https://youtube.com/shorts/GOv0wpW-XVo", "Social Media Post 01", "shurooq/2025-social-1", "Social media reel 01 from the 15-day Shurooq 2025 campaign."),
+                  vd("https://youtube.com/shorts/gkijqY32T7U", "Social Media Post 02", "shurooq/2025-social-2", "Social media reel 02 from the 15-day Shurooq 2025 campaign."),
+                  vd("https://youtube.com/shorts/qse78UKW3F0", "Social Media Post 03", "shurooq/2025-social-3", "Social media reel 03 from the 15-day Shurooq 2025 campaign."),
+                  vd("https://youtube.com/shorts/4AadeJfjcAY", "Social Media Post 04", "shurooq/2025-social-4", "Social media reel 04 from the 15-day Shurooq 2025 campaign."),
                 ],
               },
             ],
@@ -1071,8 +1079,10 @@ export const projects: Project[] = [
             media: [
               {
                 kind: "videos",
+                captions: true, // card keeps its normal size; title + description show underneath
+                // PLACEHOLDER descriptions (based only on the title/section) — replace with your own wording
                 label: "Al Heera 2D VFX",
-                items: [v("https://youtube.com/shorts/LWFjMcYbeZI", "Al Heera 2D VFX", "shurooq/2025-heera-vfx")],
+                items: [vd("https://youtube.com/shorts/LWFjMcYbeZI", "Al Heera 2D VFX", "shurooq/2025-heera-vfx", "Branded 2D and 3D elements added to an Al Heera reel.")],
               },
             ],
           },
@@ -1102,11 +1112,13 @@ export const projects: Project[] = [
             media: [
               {
                 kind: "videos",
+                captions: true, // card keeps its normal size; title + description show underneath
+                // PLACEHOLDER descriptions (based only on the title/section) — replace with your own wording
                 label: "Hero Video",
                 // SOUND: if this Short is still silent on your site (YouTube can mute embeds of videos that use licensed music),
                 // host the file yourself — drop the mp4 in /public/video/ and pass it as the 4th argument:
                 // v("https://youtube.com/shorts/t-x9jRW_x7s", "2026 Hero Video", "shurooq/2026-hero", "/video/shurooq-ramadan-2026-hero.mp4")
-                items: [v("https://youtube.com/shorts/t-x9jRW_x7s", "2026 Hero Video", "shurooq/2026-hero")],
+                items: [vd("https://youtube.com/shorts/t-x9jRW_x7s", "2026 Hero Video", "shurooq/2026-hero", "Ramadan hero video with motion graphics and animated typography.")],
               },
             ],
           },
@@ -1118,11 +1130,13 @@ export const projects: Project[] = [
             media: [
               {
                 kind: "videos",
+                captions: true, // card keeps its normal size; title + description show underneath
+                // PLACEHOLDER descriptions (based only on the title/section) — replace with your own wording
                 label: "Social Media Assets",
                 items: [
-                  v("https://youtube.com/shorts/_fF-gNs-yv0", "Social Media Video 01", "shurooq/2026-social-1"),
-                  v("https://youtube.com/shorts/xxWT7DHvd68", "Social Media Video 02", "shurooq/2026-social-2"),
-                  v("https://youtube.com/shorts/aQr-XowyELA", "Social Media Video 03", "shurooq/2026-social-3"),
+                  vd("https://youtube.com/shorts/_fF-gNs-yv0", "Social Media Video 01", "shurooq/2026-social-1", "Social media reel 01 from the Shurooq Ramadan campaign."),
+                  vd("https://youtube.com/shorts/xxWT7DHvd68", "Social Media Video 02", "shurooq/2026-social-2", "Social media reel 02 from the Shurooq Ramadan campaign."),
+                  vd("https://youtube.com/shorts/aQr-XowyELA", "Social Media Video 03", "shurooq/2026-social-3", "Social media reel 03 from the Shurooq Ramadan campaign."),
                 ],
               },
             ],

@@ -90,7 +90,7 @@ function Caption({ children }: { children?: string }) {
   return children ? <figcaption className="mb-3.5 text-[14px] font-medium text-faint">{children}</figcaption> : null;
 }
 
-export function VideoStrip({ label, items, onOpen }: { label?: string; items: Video[]; onOpen: (v: Video) => void }) {
+export function VideoStrip({ label, items, captions, onOpen }: { label?: string; items: Video[]; captions?: boolean; onOpen: (v: Video) => void }) {
   const ars = items.map((v) => ratio(v.thumb));
   return (
     <figure className="mt-8">
@@ -98,14 +98,14 @@ export function VideoStrip({ label, items, onOpen }: { label?: string; items: Vi
       <StripSlider style={stripStyle(ars)}>
           {items.map((v, i) => {
             const a = img(v.thumb);
-            return (
+            const card = (
               <button
                 key={v.url}
                 onClick={() => onOpen(v)}
                 data-cursor="Play"
                 aria-label={`Play ${v.title}`}
-                style={{ aspectRatio: ars[i] }}
-                className="surface-dark group relative overflow-hidden rounded-2xl border border-lav/15 bg-surface text-left"
+                style={captions ? { aspectRatio: ars[i], height: "var(--h)", width: `calc(var(--h) * ${ars[i]})` } : { aspectRatio: ars[i] }}
+                className={`surface-dark group relative overflow-hidden rounded-2xl border border-lav/15 bg-surface text-left ${captions ? "block" : ""}`}
               >
                 <img
                   src={a.src}
@@ -119,10 +119,23 @@ export function VideoStrip({ label, items, onOpen }: { label?: string; items: Vi
                 <span className="absolute left-1/2 top-1/2 grid h-[clamp(44px,26%,64px)] aspect-square -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-black/15 text-ink transition-all duration-500 ease-back group-hover:scale-110 group-hover:border-transparent group-hover:bg-lav group-hover:text-bg">
                   <Play size={20} fill="currentColor" className="ml-0.5" />
                 </span>
-                <span className="absolute inset-x-0 bottom-0 translate-y-2 p-3.5 text-[13px] font-semibold opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                  {v.title}
-                </span>
+                {!captions && (
+                  <span className="absolute inset-x-0 bottom-0 translate-y-2 p-3.5 text-[13px] font-semibold opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                    {v.title}
+                  </span>
+                )}
               </button>
+            );
+            if (!captions) return card;
+            // same card, same size — title + description sit underneath (text width never widens the card)
+            return (
+              <div key={v.url} style={{ height: "auto" }}>
+                {card}
+                <span className="mt-3.5 block w-0 min-w-full">
+                  <span className="block font-display text-[clamp(1.15rem,1.7vw,1.4rem)] leading-tight">{v.title}</span>
+                  {v.desc && <span className="mt-1 block text-[14.5px] leading-relaxed text-muted">{v.desc}</span>}
+                </span>
+              </div>
             );
           })}
       </StripSlider>
@@ -491,7 +504,7 @@ export function VideoCardGrid({ label, items, cols = 2, onOpen }: { label?: stri
 }
 
 /** All videos visible at once in a tidy grid — no sliding. Cards share the first thumbnail's shape. */
-export function VideoGrid({ label, items, onOpen }: { label?: string; items: Video[]; onOpen: (v: Video) => void }) {
+export function VideoGrid({ label, items, captions, onOpen }: { label?: string; items: Video[]; captions?: boolean; onOpen: (v: Video) => void }) {
   const ar = ratio(items[0].thumb);
   return (
     <figure className="mt-8">
@@ -520,10 +533,18 @@ export function VideoGrid({ label, items, onOpen }: { label?: string; items: Vid
                 <span className="absolute left-1/2 top-1/2 grid h-[clamp(44px,22%,60px)] aspect-square -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-black/15 text-ink transition-all duration-500 ease-back group-hover:scale-110 group-hover:border-transparent group-hover:bg-lav group-hover:text-bg">
                   <Play size={20} fill="currentColor" className="ml-0.5" />
                 </span>
-                <span className="absolute inset-x-0 bottom-0 translate-y-2 p-3.5 text-[13px] font-semibold opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                  {v.title}
-                </span>
+                {!captions && (
+                  <span className="absolute inset-x-0 bottom-0 translate-y-2 p-3.5 text-[13px] font-semibold opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                    {v.title}
+                  </span>
+                )}
               </button>
+              {captions && (
+                <span className="mt-3.5 block">
+                  <span className="block font-display text-[clamp(1.15rem,1.7vw,1.4rem)] leading-tight">{v.title}</span>
+                  {v.desc && <span className="mt-1 block text-[14.5px] leading-relaxed text-muted">{v.desc}</span>}
+                </span>
+              )}
             </li>
           );
         })}

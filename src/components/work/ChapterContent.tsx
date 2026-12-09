@@ -58,8 +58,8 @@ function SectionBlock({
           if (m.layout === "cards") return <VideoCards key={i} label={m.label} items={m.items} onOpen={onVideo} />;
           if (m.layout === "cardgrid") return <VideoCardGrid key={i} label={m.label} items={m.items} cols={m.cols} onOpen={onVideo} />;
           if (m.layout === "column") return <VideoColumn key={i} label={m.label} items={m.items} onOpen={onVideo} />;
-          if (m.layout === "grid") return <VideoGrid key={i} label={m.label} items={m.items} onOpen={onVideo} />;
-          return <VideoStrip key={i} label={m.label} items={m.items} onOpen={onVideo} />;
+          if (m.layout === "grid") return <VideoGrid key={i} label={m.label} items={m.items} captions={m.captions} onOpen={onVideo} />;
+          return <VideoStrip key={i} label={m.label} items={m.items} captions={m.captions} onOpen={onVideo} />;
         }
         if (m.layout === "gallery") return <StillGallery key={i} label={m.label} items={m.items} onOpen={(idx) => onStills(m.items, idx)} />;
         return <StillStrip key={i} label={m.label} items={m.items} onOpen={(idx) => onStills(m.items, idx)} />;
